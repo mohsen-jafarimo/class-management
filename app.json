@@ -21,7 +21,6 @@
       "package": "com.mohsen_jafarimo.classmanagement"
     },
     "web": {
-      "output": "server",
       "favicon": "./assets/images/icon.png"
     },
     "plugins": [
