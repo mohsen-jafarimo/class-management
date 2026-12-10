@@ -2,7 +2,7 @@
   "expo": {
     "name": "امور کلاس ",
     "slug": "class-management",
-    "version": "2.0.0",
+    "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "classmanagement",
@@ -11,15 +11,13 @@
       "icon": "./assets/images/icon.png"
     },
     "android": {
-      "versionCode": 2,
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/icon.png",
         "backgroundImage": "./assets/images/icon.png",
         "monochromeImage": "./assets/images/icon.png"
       },
-      "predictiveBackGestureEnabled": false,
-      "package": "com.mohsen_jafarimo.classmanagement"
+      "predictiveBackGestureEnabled": false
     },
     "web": {
       "favicon": "./assets/images/icon.png"
@@ -38,6 +36,16 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "8c2ee2ac-31e6-4f19-8ff7-8362eb98c552"
+      }
     }
   }
 }
