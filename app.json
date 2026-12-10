@@ -17,7 +17,8 @@
         "backgroundImage": "./assets/images/icon.png",
         "monochromeImage": "./assets/images/icon.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.mohsen_jafarimo.classmanagement"
     },
     "web": {
       "favicon": "./assets/images/icon.png"
