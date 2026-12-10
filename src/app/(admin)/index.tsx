@@ -1,6 +1,6 @@
 import AdminHeader from "@/components/module/AdminHeader";
 import { useRouter } from "expo-router";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Alert,
   FlatList,
@@ -10,6 +10,7 @@ import {
   View,
 } from "react-native";
 
+import FilterCard from "@/components/module/FilterCard";
 import AddClassModal from "@/components/template/AddClassModal";
 import { weekdayFa } from "@/constants/date";
 import { deleteClasses, getClasses } from "@/lib/clasess";
@@ -33,7 +34,7 @@ export interface Classow {
 const Home = () => {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-
+  const [field, setField] = useState<string>("");
   const [classes, setClasses] = useState<Classow[]>([]);
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
@@ -55,6 +56,11 @@ const Home = () => {
   useEffect(() => {
     load();
   }, [load]);
+
+  const filtered = useMemo(() => {
+    if (!field) return classes;
+    return classes.filter((item) => item.field === field);
+  }, [field, classes]);
 
   async function handleDelete(id: string | number) {
     try {
@@ -81,8 +87,10 @@ const Home = () => {
         >
           <Text style={styles.addBtnText}>افزودن کلاس</Text>
         </TouchableOpacity>
+        <FilterCard items={field} onChangeField={setField} />
+
         <FlatList
-          data={classes}
+          data={filtered || classes}
           keyExtractor={(item) => item.id}
           ListEmptyComponent={
             <Text style={styles.empty}>هنوز کلاسی ثبت نشده </Text>
