@@ -3,7 +3,7 @@ import { toJalaali } from "jalaali-js";
 import { StyleSheet, Text, View } from "react-native";
 const TodayCard = () => {
   const now = new Date();
-  const j = toJalaali(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  const j = toJalaali(now.getFullYear(), now.getMonth(), now.getDate());
 
   const days = WEEKDAYS[now.getDay()].label;
   const datestr = `${j.jd} ${MONTH[j.jm]} ${j.jy}`;
