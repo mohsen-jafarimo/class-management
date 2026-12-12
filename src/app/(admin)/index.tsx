@@ -83,7 +83,10 @@ const Home = () => {
       <View style={styles.container}>
         <TouchableOpacity
           style={styles.addBtn}
-          onPress={() => setShowModal(true)}
+          onPress={() => {
+            setShowModal(true);
+            setField("");
+          }}
         >
           <Text style={styles.addBtnText}>افزودن کلاس</Text>
         </TouchableOpacity>

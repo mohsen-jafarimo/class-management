@@ -1,11 +1,11 @@
 {
   "expo": {
     "name": "امور کلاس ",
-    "slug": "class-management",
+    "slug": "class-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "classmanagement",
+    "scheme": "class",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/images/icon.png"
@@ -17,8 +17,7 @@
         "backgroundImage": "./assets/images/icon.png",
         "monochromeImage": "./assets/images/icon.png"
       },
-      "predictiveBackGestureEnabled": false,
-      "package": "com.mohsen_jafarimo.classmanagement"
+      "predictiveBackGestureEnabled": false
     },
     "web": {
       "favicon": "./assets/images/icon.png"
@@ -30,7 +29,7 @@
         {
           "backgroundColor": "#208AEF",
           "image": "./assets/images/icon.png",
-          "imageWidth": 76
+          "imageWidth": 150
         }
       ]
     ],
@@ -43,9 +42,6 @@
         "asyncRoutes": {
           "web": true
         }
-      },
-      "eas": {
-        "projectId": "9a71dc77-e3f7-4618-a3a0-bd1bd073b8ae"
       }
     }
   }
