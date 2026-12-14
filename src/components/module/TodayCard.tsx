@@ -3,17 +3,15 @@ import { toJalaali } from "jalaali-js";
 import { StyleSheet, Text, View } from "react-native";
 const TodayCard = () => {
   const now = new Date();
-  const j = toJalaali(now.getFullYear(), now.getMonth(), now.getDate());
+  const j = toJalaali(now.getFullYear(), now.getMonth() + 1, now.getDate());
 
-  const days = WEEKDAYS[now.getDay()].label;
-  const datestr = `${j.jd} ${MONTH[j.jm]} ${j.jy}`;
+  const days = WEEKDAYS[now.getDay()]?.label || "";
+  const datestr = `${j.jd} ${MONTH[j.jm - 1]} ${j.jy}`;
   return (
     <View style={styles.container}>
-      <Text style={{ fontFamily: "Vazirmatn", color: "4f4c4c" }}>
-        {datestr}
-      </Text>
+      <Text style={styles.text}>{datestr}</Text>
 
-      <Text style={{ fontFamily: "Vazirmatn", color: "4f4c4c" }}>{days}</Text>
+      <Text style={styles.text}>{days}</Text>
     </View>
   );
 };
@@ -28,6 +26,11 @@ const styles = StyleSheet.create({
     gap: 20,
     alignSelf: "flex-end",
     margin: 10,
+    fontWeight: "bold",
+  },
+  text: {
+    fontFamily: "Vazirmatn",
+    color: "#4f4c4c", // اصلاح علامت #
     fontWeight: "bold",
   },
 });
