@@ -1,15 +1,22 @@
 import { useFonts } from "expo-font";
-import { Stack } from "expo-router";
-import { StyleSheet, View } from "react-native";
+import { SplashScreen, Stack } from "expo-router";
+import { useEffect } from "react";
 
+SplashScreen.preventAutoHideAsync();
 const RootLayout = () => {
-  const [loaded] = useFonts({
+  const [loaded, error] = useFonts({
     Vazirmatn: require("@/assets/fonts/Vazir.ttf"),
     VazirmatnThin: require("@/assets/fonts/Vazir-Thin.ttf"),
   });
+  useEffect(() => {
+    if (loaded || error) {
+      // مخفی کردن اسپلش اسکرین پس از لود شدن فونت یا بروز خطا
+      SplashScreen.hideAsync();
+    }
+  }, [loaded, error]);
 
-  if (!loaded) {
-    return <View />;
+  if (!loaded && !error) {
+    return null;
   }
 
   return (
@@ -25,5 +32,3 @@ const RootLayout = () => {
 };
 
 export default RootLayout;
-
-const styles = StyleSheet.create({});
