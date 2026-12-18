@@ -1,7 +1,7 @@
 import { getSession } from "@/lib/auth";
 import { Stack, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, StyleSheet, View } from "react-native";
+import { ActivityIndicator, View } from "react-native";
 
 const AdminLayout = () => {
   const router = useRouter();
@@ -20,9 +20,11 @@ const AdminLayout = () => {
       </View>
     );
   }
-  return <Stack screenOptions={{ headerShown: false }} />;
+  return (
+    <Stack screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="index" />
+    </Stack>
+  );
 };
 
 export default AdminLayout;
-
-const styles = StyleSheet.create({});

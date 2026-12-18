@@ -1,4 +1,3 @@
-// src/app/login.js
 import { login } from "@/lib/auth";
 import { useRouter } from "expo-router";
 import { useState } from "react";
@@ -31,7 +30,6 @@ export default function LoginScreen() {
       router.replace("/(admin)");
     } catch (e) {
       setError("نام کاربری یا رمز عبور اشتباه است");
-      console.log(e);
     } finally {
       setLoading(false);
     }

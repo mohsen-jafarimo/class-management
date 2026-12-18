@@ -1,5 +1,4 @@
 import { WEEKDAYS } from "@/constants/date";
-// import { MAJORS } from "@/constants/majors";
 import type { SelectOption } from "@/constants/types";
 import { createClasses } from "@/lib/clasess";
 import { useState } from "react";

@@ -1,5 +1,4 @@
 import AdminHeader from "@/components/module/AdminHeader";
-import { useRouter } from "expo-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Alert,
@@ -32,7 +31,6 @@ export interface Classow {
 }
 
 const Home = () => {
-  const router = useRouter();
   const insets = useSafeAreaInsets();
   const [field, setField] = useState<string>("");
   const [classes, setClasses] = useState<Classow[]>([]);
@@ -106,7 +104,7 @@ const Home = () => {
               <View
                 style={[
                   styles.containerclass,
-                  item.status === "cancelled" && styles.cardCancelled,
+                  isCancelled && styles.cardCancelled,
                 ]}
               >
                 <View style={styles.header}>
@@ -219,7 +217,6 @@ const styles = StyleSheet.create({
   time: {
     gap: 10,
     alignItems: "center",
-    // justifyContent: "space-between",
   },
   settings: {
     gap: 20,

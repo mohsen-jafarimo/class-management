@@ -30,7 +30,7 @@ const styles = StyleSheet.create({
   },
   text: {
     fontFamily: "Vazirmatn",
-    color: "#4f4c4c", // اصلاح علامت #
+    color: "#4f4c4c",
     fontWeight: "bold",
   },
 });

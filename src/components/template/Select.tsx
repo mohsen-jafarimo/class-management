@@ -1,4 +1,3 @@
-// components/Select.jsx
 import { MAJORS } from "@/constants/majors";
 import { SelectOption } from "@/constants/types";
 import { Ionicons } from "@expo/vector-icons";
@@ -91,7 +90,7 @@ export default function Select({
 
 const styles = StyleSheet.create({
   trigger: {
-    flexDirection: "row-reverse", // RTL: متن راست، فلش چپ
+    flexDirection: "row-reverse",
     alignItems: "center",
     justifyContent: "space-between",
     borderWidth: 1,
@@ -135,7 +134,7 @@ const styles = StyleSheet.create({
     color: "#111827",
   },
   option: {
-    flexDirection: "row-reverse", // RTL
+    flexDirection: "row-reverse",
     alignItems: "center",
     justifyContent: "space-between",
     paddingVertical: 12,

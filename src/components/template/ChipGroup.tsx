@@ -18,11 +18,7 @@ const ChipGroup = ({ value, onChange, options, columns }: ChipGroupProps) => {
             key={String(opt.value)}
             onPress={() => onChange(opt.value)}
             activeOpacity={0.7}
-            style={[
-              styles.chip,
-              //   `${width:${100 / columns - 2}% }`,
-              isSelected && styles.chipSelected,
-            ]}
+            style={[styles.chip, isSelected && styles.chipSelected]}
           >
             <Text
               style={[styles.chipText, isSelected && styles.chipTextSelected]}
@@ -40,7 +36,7 @@ export default ChipGroup;
 
 const styles = StyleSheet.create({
   wrap: {
-    flexDirection: "row-reverse", // RTL
+    flexDirection: "row-reverse",
     flexWrap: "wrap",
     gap: 6,
   },

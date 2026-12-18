@@ -20,7 +20,7 @@ export default function index() {
   const load = useCallback(async () => {
     try {
       const data = await getClasses();
-      await setClasses(data);
+      setClasses(data);
     } catch (e) {
       Alert.alert(
         "خطا",
@@ -95,7 +95,6 @@ const styles = StyleSheet.create({
     marginLeft: 10,
     marginRight: 10,
     borderBottomColor: "#c7baba",
-    // backgroundColor: "skyblue",
   },
   title: {
     fontSize: 15,
@@ -104,7 +103,6 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   details: {
-    // backgroundColor: "red",
     alignSelf: "center",
     marginTop: 50,
   },
